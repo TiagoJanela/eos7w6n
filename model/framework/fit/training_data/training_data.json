@@ -31,6 +31,18 @@
       "evidence": "arXiv 2007.02835 ('We collect 11 million (M) unlabelled molecules sampled from ZINC15 and Chembl'); ersilia-os/eos7w6n tree (grover_large.pt)",
       "confidence": "high",
       "note": "Labels are self-supervised (contextual property and motif prediction). The October record gives two reasons, corpus too large and not released; not_released is kept."
+    },
+    {
+      "name": "descriptastorus-novartis-100k",
+      "status": "unreleased",
+      "dataset_role": "reference-set",
+      "dataset": "100,000 compounds from the Novartis internal catalogue, on which descriptastorus fitted the distributions that scale its RDKit descriptors (rdkit_2d_normalized)",
+      "n_compounds": 100000,
+      "reason_code": "not_released",
+      "reason": "Internal Novartis compounds; only the fitted distributions are public, shipped with descriptastorus.",
+      "evidence": "model/framework/code/main.py: features_generator rdkit_2d_normalized; Dockerfile installs bp-kelley/descriptastorus at commit d552f934; docs/NormalizedDescriptors.md at that commit: 'The CDFs were fit to a sampling of 100k compounds from the Novartis internal catalog'; descriptastorus/descriptors/dists.py holds the fitted distributions",
+      "confidence": "high",
+      "note": "Scales only the last 200 of the 5,000 outputs, the RDKit descriptors added to the 4,800 GROVER features. These compounds did not train GROVER. Listed by the same rule as the SA score table in eos9ei3."
     }
   ],
   "migration": {
